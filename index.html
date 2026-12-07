@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriele Baldi | Industrial software and AI</title>
+<meta name="description" content="Remote-first freelance software engineer in Barcelona: industrial IoT, test automation, web applications and AI assistants. Six years of software for industrial environments.">
+<meta property="og:title" content="Gabriele Baldi | Industrial software and AI">
+<meta property="og:description" content="Remote-first freelance software engineer: cloud and IoT, test automation, applications and AI products for industrial environments.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
+
+:root{
+  --bg:#F3F4F1; --ink:#15191C; --muted:#4A5359; --faint:#5A636A; --line:#D5D9D6; --card:#FFFFFF;
+  --accent:#C2410C; --dark:#15191C; --dark-ink:#F3F4F1; --dark-muted:#B9C0C5; --dark-line:#3A434A; --dark-accent:#F59E6B;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+a{color:var(--ink)}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{margin:0;font-weight:600}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.brand{font-family:var(--mono);font-size:15px;font-weight:500}
+.nav{display:flex;flex-wrap:wrap;gap:24px;font-size:15px}
+.nav a{text-decoration:none}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:20px;padding-top:40px;padding-bottom:56px}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--accent)}
+.hero h1{font-size:48px;line-height:1.1;max-width:860px;text-wrap:balance}
+.hero .lead{max-width:680px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:4px}
+.btn{display:inline-block;text-decoration:none;padding:12px 24px;font-weight:500;border-radius:4px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{color:#fff;filter:brightness(.92)}
+.btn:hover{color:var(--accent)}
+.btn.small{padding:8px 20px}
+
+/* sections */
+section{padding:48px 0}
+.sec-light{border-top:1px solid var(--line)}
+h2{font-size:28px}
+.stack{display:flex;flex-direction:column;gap:24px}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 240px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .label{font-family:var(--mono);font-size:13px;color:var(--faint)}
+.card p{color:var(--muted)}
+
+/* case studies */
+.dark{background:var(--dark);color:var(--dark-ink)}
+.dark .sub{color:var(--dark-muted);max-width:680px;margin:8px 0 16px}
+.case{flex:1 1 300px;min-width:0;border:1px solid var(--dark-line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.case .tags{font-family:var(--mono);font-size:13px;color:var(--dark-accent)}
+.case h3{font-size:20px}
+.case b{font-size:13px;font-weight:600;color:var(--dark-muted);letter-spacing:.02em}
+
+/* demos */
+.demo{flex:1 1 400px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.demo .tag{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.demo h3{font-size:22px}
+.demo p{color:var(--muted)}
+.demo .stackline{font-family:var(--mono);font-size:13px;color:var(--faint)}
+.demo .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill{font-family:var(--mono);font-size:12px;font-weight:500;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 10px}
+.head-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* facts strip */
+.facts{display:flex;flex-wrap:wrap;gap:24px;padding-top:32px;padding-bottom:32px}
+.facts>div{flex:1 1 280px;min-width:0}
+.facts h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--faint)}
+.facts .mono{font-size:14px}
+
+/* contact */
+.contact{display:flex;flex-direction:column;gap:14px;padding-top:48px;padding-bottom:48px}
+.contact p{max-width:620px;color:var(--dark-muted)}
+.links{display:flex;flex-wrap:wrap;gap:24px;font-family:var(--mono);font-size:15px;margin-top:6px}
+.dark .links a{color:var(--dark-accent)}
+.printurl{display:none}
+
+/* ---------- print / PDF: same look as the screen, laid out as two A4 sheets ---------- */
+.sheet{display:contents}
+@page{size:A4;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-behavior:auto}
+  body{font-size:9.5pt;line-height:1.4}
+  .sheet{display:flex;flex-direction:column;height:296.6mm;overflow:hidden;background:var(--bg);break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  .wrap{max-width:none;width:100%;margin:0;padding:0 14mm}
+  a{text-decoration:none}
+  .nav,.btn,.noprint{display:none!important}
+  .s1 #cases{flex:1 1 auto}
+  .printurl{display:inline}
+  .top{padding-top:10mm;padding-bottom:4mm}
+  .hero{padding-top:5mm;padding-bottom:5mm;gap:2.5mm}
+  .hero h1{font-size:21pt}
+  .kicker{font-size:8pt}
+  section{padding:4mm 0}
+  h2{font-size:14pt;break-after:avoid;page-break-after:avoid}
+  .stack{gap:2.5mm}
+  .cards{gap:2.5mm}
+  .card{flex:1 1 44%;padding:2.5mm 3.5mm;gap:1mm;break-inside:avoid;page-break-inside:avoid}
+  .card .label{font-size:7.5pt}
+  .dark .sub{margin:1.5mm 0 3mm}
+  .case{flex:1 1 100%;padding:3mm 3.5mm;gap:1mm;break-inside:avoid;page-break-inside:avoid}
+  .case .tags{font-size:7.5pt}
+  .case h3{font-size:11.5pt}
+  .case b{font-size:7.5pt}
+  .s2 #demo{padding-top:14mm}
+  .s2 #demo h2{font-size:16pt}
+  .demo{flex:1 1 100%;padding:5.5mm;gap:2.5mm;break-inside:avoid;page-break-inside:avoid}
+  .demo h3{font-size:13pt}
+  .demo p{font-size:10pt}
+  .demo .tag,.demo .stackline{font-size:8pt}
+  .printurl{color:var(--faint);font-size:8pt}
+  .facts{padding-top:8mm;padding-bottom:8mm;gap:6mm}
+  .facts h4{font-size:8pt}
+  .facts .mono{font-size:8.5pt}
+  .facts>div>div:not(.mono){font-size:10pt}
+  footer.dark{margin-top:auto}
+  .contact{padding-top:8mm;padding-bottom:12mm}
+  .links{flex-direction:column;gap:1mm;font-size:8.5pt;margin-top:2mm}
+  .dark .printurl{color:var(--dark-muted)}
+}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero h1{font-size:34px}
+  h2{font-size:24px}
+  .nav{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="sheet s1">
+<header class="wrap top">
+  <div class="brand">Gabriele Baldi</div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#services">Services</a>
+    <a href="#cases">Case studies</a>
+    <a href="#demo">Demo projects</a>
+    <a href="#contact">Contact</a>
+    <a href="Gabriele-Baldi-Portfolio.pdf" download>PDF</a>
+  </nav>
+</header>
+
+<div class="wrap hero">
+  <div class="kicker">Remote-first freelance software engineer · industrial software, test automation and AI · Barcelona</div>
+  <h1>I build industrial software and AI-powered products, and prove that they work.</h1>
+  <p class="lead">Six years of software for industrial environments, from an Azure platform connecting more than 150 machines to a test framework covering close to 90% of a controller's test cases. I work remotely, in English, Spanish and Italian.</p>
+  <div class="actions">
+    <a class="btn primary" href="#contact">Book a 15-minute call</a>
+    <a class="btn" href="#cases">See what I have built</a>
+    <a class="btn" href="Gabriele-Baldi-Portfolio.pdf" download>Download PDF</a>
+  </div>
+</div>
+
+<section id="services" class="sec-light">
+  <div class="wrap stack">
+    <h2>What I can take off your plate</h2>
+    <div class="cards">
+      <div class="card"><div class="label">01 · CONNECT</div><p>Azure IoT Hub platforms for monitoring and remote control, with OPC UA, MQTT or Modbus. Built against simulators or a secure remote connection, as a proof of concept first.</p></div>
+      <div class="card"><div class="label">02 · VALIDATE</div><p>Automated tests in Python and Robot Framework, or C# with xUnit, for controllers, machines and software products, reported to your test management tool.</p></div>
+      <div class="card"><div class="label">03 · BUILD</div><p>Python web applications and monitoring dashboards for industrial clients, plus C# desktop applications, HMIs and software for robots.</p></div>
+      <div class="card"><div class="label">04 · APPLY AI</div><p>Assistants that answer from your documents (RAG) and agents connected to your tools (MCP), prototype first. The newest part of my work: <a href="#rag">see my project, still in progress</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases" class="dark">
+  <div class="wrap">
+    <h2>What I have built</h2>
+    <p class="sub">Client names and confidential details are left out. I can go through each case in depth on a call.</p>
+    <div class="cards">
+      <article class="case">
+        <div class="tags">Azure · MQTT · OPC UA</div>
+        <h3>A cloud platform for 150+ machines</h3>
+        <div><b>PROBLEM</b> A woodworking machinery maker had no common way to watch or control machines in the field.</div>
+        <div><b>WHAT I DID</b> Designed and deployed an Azure IoT Hub platform, and researched cloud options to support the digital strategy.</div>
+        <div><b>RESULT</b> 150+ machines connected for real-time monitoring and remote control.</div>
+      </article>
+      <article class="case">
+        <div class="tags">Python · Robot Framework</div>
+        <h3>A test framework for robot controllers</h3>
+        <div><b>PROBLEM</b> Controller testing relied on manual effort and a C# framework that had to grow with the product.</div>
+        <div><b>WHAT I DID</b> Built a framework from scratch, integrated with TestRail, and defined the test strategy with the product owner.</div>
+        <div><b>RESULT</b> Adopted for regression testing, covering close to 90% of the controller test cases.</div>
+      </article>
+      <article class="case">
+        <div class="tags">C# · WPF · ABB · KUKA</div>
+        <h3>Control software and HMIs for machines</h3>
+        <div><b>PROBLEM</b> Operators needed reliable control and visibility, and engineers a way to simulate machines.</div>
+        <div><b>WHAT I DID</b> Built multi-threaded WPF applications, 3D simulation tools and software for ABB and KUKA robots.</div>
+        <div><b>RESULT</b> Control and visualization tools used on real machines and robots.</div>
+      </article>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="sheet s2">
+<section id="demo">
+  <div class="wrap stack">
+    <h2>Demo projects you can open</h2>
+    <div class="cards demos">
+      <article class="demo">
+        <div class="tag">Web app</div>
+        <h3>Device monitoring web app</h3>
+        <p>A Django application that reads Modbus devices behind a gateway every 30 seconds, turns raw values into physical variables and shows them live, with separate admin and user areas. Runs with one Docker command.</p>
+        <div class="stackline">Django · Celery · Redis · PostgreSQL · Docker</div>
+        <div class="row">
+          <a class="btn small" href="https://github.com/Gabri92/device_monitoring_app">View the code on GitHub</a>
+          <span class="printurl mono">github.com/Gabri92/device_monitoring_app</span>
+        </div>
+      </article>
+      <article class="demo" id="rag">
+        <div class="head-row"><div class="tag">AI assistant</div><div class="pill">Work in progress</div></div>
+        <h3>Homemade RAG</h3>
+        <p>An assistant that answers questions about documents and cites the chapter and section behind each claim. Built from scratch, with every change scored on a hand-written test set. A public demo runs on openly licensed documents and may pause when its daily budget is used. Document upload and further experiments are still to come.</p>
+        <div class="stackline">Python · BAAI/bge-m3 · Claude API · evaluation harness</div>
+        <div class="row">
+          <a class="btn primary small" href="https://huggingface.co/spaces/Gabri92/Demo-Rag">Try the demo</a>
+          <a class="btn small" href="https://github.com/Gabri92/Homemade_RAG">View the code on GitHub</a>
+          <span class="printurl mono">huggingface.co/spaces/Gabri92/Demo-Rag · github.com/Gabri92/Homemade_RAG</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="sec-light">
+  <div class="wrap facts">
+    <div><h4>TOOLS</h4><div class="mono">Python, C#, C++ · Django, FastAPI, WPF · Robot Framework · Azure IoT Hub · OPC UA, MQTT, Modbus · Docker · Claude Code, Cursor</div></div>
+    <div><h4>BACKGROUND</h4><div>MSc Mechatronic Engineering, Politecnico di Torino.</div></div>
+    <div><h4>LANGUAGES</h4><div>English, Spanish (full professional), Italian (native).</div></div>
+  </div>
+</div>
+
+<footer id="contact" class="dark">
+  <div class="wrap contact">
+    <h2>Let's talk about your project</h2>
+    <p>Tell me what you want to build, test or automate, and what is blocking it today. I am based in Barcelona and work remotely. Travel outside Barcelona is subject to limits.</p>
+    <div class="links">
+      <span>gabriele.baldi.92@gmail.com</span>
+      <a href="https://www.linkedin.com/in/gabrielebaldi92/">LinkedIn<span class="printurl"> · linkedin.com/in/gabrielebaldi92</span></a>
+      <a href="https://github.com/Gabri92">GitHub<span class="printurl"> · github.com/Gabri92</span></a>
+      <a class="noprint" href="Gabriele-Baldi-Portfolio.pdf" download>Download PDF</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
