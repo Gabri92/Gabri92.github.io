@@ -247,25 +247,75 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ---------- print ---------- */
-@page{size:A4;margin:12mm}
+/* ---------- print / PDF (A4, two pages) ---------- */
+@page{size:A4;margin:0}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{font-size:10pt}
-  .net,.nav,.actions,.swipe,.dots,.more-btn,.short{display:none!important}
+  html,body{background:var(--bg)}
+  html{scroll-behavior:auto}
+  body{font-size:12px;line-height:1.5}
+  a{text-decoration:none}
+  .wrap{max-width:none;padding-left:44px;padding-right:44px}
+  .nav,.menu,.actions,.swipe,.dots,.more-btn,.short,.contact .btn,.contact-links a:not(.email){display:none!important}
   .full{display:block!important}
-  .wrap{max-width:none;padding:0}
-  .hero-inner{padding:6mm 0 8mm}
-  .hero h1{font-size:26pt}
-  #services,#cases,#projects{padding:6mm 0}
-  h2{font-size:16pt}
-  .sec-head{margin-bottom:4mm}
-  .service,.case,.project{break-inside:avoid}
-  .carousel{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible}
-  .project{flex:none}
-  .ill{display:none}
-  .contact{padding:8mm 0}
-  .contact .btn{display:none}
+  .top{padding-top:26px;padding-bottom:0}
+  .hero-inner{padding-top:26px;padding-bottom:26px}
+  .hero-text{max-width:480px;gap:14px}
+  .hero h1{font-size:36px}
+  .hl{border-bottom-width:3px}
+  .hero .lead{font-size:13.5px}
+  .kicker{font-size:10px}
+  h2{font-size:22px}
+  .sec-head{margin-bottom:12px}
+  .sec-head .kicker{margin-bottom:6px}
+  #services{padding-top:22px;padding-bottom:10px}
+  .services{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .service{padding:16px 14px;gap:8px}
+  .service .num{font-size:10px}
+  .service h3{font-size:15px}
+  .service p{font-size:11px;line-height:1.45}
+  .chips{font-size:9px;gap:4px}
+  .chips span{padding:1px 6px}
+  #cases{padding-top:12px;padding-bottom:0}
+  .cases{gap:12px}
+  .case{padding:16px 18px;gap:6px;break-inside:avoid}
+  .case .tags{font-size:9.5px}
+  .case h3{font-size:15px}
+  .case p,.case.feature p{font-size:11px;line-height:1.48}
+  .case.feature{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:18px 22px}
+  .case.feature .body{gap:10px}
+  .case.feature h3{font-size:19px}
+  .metric b{font-size:20px}
+  .metric span{font-size:11px}
+  .diagram{font-size:10px;gap:4px}
+  .diagram .box{padding:6px}
+  .diagram .box.hub{padding:7px}
+  .case-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #projects{break-before:page;padding-top:44px;padding-bottom:28px}
+  .carousel{display:flex;flex-direction:column;gap:12px;overflow:visible;padding:0}
+  .project{flex:none;flex-direction:row;break-inside:avoid}
+  .project .ill{flex:0 0 230px;width:230px;aspect-ratio:auto;border-bottom:none;border-right:1px solid var(--line);padding:14px}
+  .ill-meal{padding-bottom:0!important}
+  .phone{width:96px;padding:10px 7px 0;gap:5px;border-radius:16px 16px 0 0}
+  .phone b{font-size:11px}
+  .week i{height:16px}
+  .ill-rag .src{display:none}
+  .ill-energy .meters{grid-template-columns:minmax(0,1fr);gap:5px;font-size:9.5px}
+  .ill-energy .meters div{padding:4px 8px}
+  .phone .item{font-size:9px;padding:4px 5px}
+  .project .body{padding:18px 20px;gap:7px}
+  .project h3{font-size:15px}
+  .project p{font-size:11px;line-height:1.5}
+  .project .stack{font-size:9px}
+  .pill{font-size:9px}
+  .links{font-size:11.5px;gap:16px;margin-top:2px}
+  .links a{padding:0}
+  #contact{break-inside:avoid}
+  .contact{grid-template-columns:repeat(12,minmax(0,1fr));padding-top:30px;padding-bottom:34px;gap:24px}
+  .contact .main{grid-column:span 8;gap:10px}
+  .contact-links{grid-column:span 4;font-size:12px}
+  .contact h2{font-size:28px}
+  .contact p{font-size:12px}
 }
 </style>
 </head>
