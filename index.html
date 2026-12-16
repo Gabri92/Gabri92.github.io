@@ -115,6 +115,7 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
 .links a{font-weight:500;color:var(--accent);padding:4px 0}
 .links a.quiet{color:var(--muted);font-weight:400}
 .dots{display:none}
+.swipe-m{display:none}
 .short,.more-btn{display:none}
 
 /* project illustrations */
@@ -204,7 +205,10 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
   .service{padding:22px 20px;gap:12px}
   .service h3{font-size:20px}
   #cases{padding-top:32px;padding-bottom:32px}
-  .cases,.case-pair{gap:16px}
+  .cases{flex-direction:row;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain;align-items:stretch}
+  .case-pair{display:contents}
+  .cases .case{flex:0 0 min(300px,84%);scroll-snap-align:start}
+  .swipe-m{display:inline}
   .case,.case.feature{padding:22px 20px;gap:12px}
   .case .tags{font-size:12px}
   .case h3{font-size:21px}
@@ -384,8 +388,8 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
 </section>
 
 <section id="cases" class="wrap">
-  <div class="sec-head"><div class="kicker">SELECTED WORK</div><h2>What I have built</h2></div>
-  <div class="cases">
+  <div class="sec-head"><div class="kicker">SELECTED WORK</div><div class="proj-head"><h2>What I have built</h2><span class="swipe swipe-m" aria-hidden="true">swipe →</span></div></div>
+  <div class="cases" aria-label="Selected work">
     <article class="case feature">
       <div class="body">
         <div class="tags">AZURE · MQTT · OPC UA</div>
@@ -416,6 +420,7 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
       </article>
     </div>
   </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 </section>
 
 <section id="projects" class="wrap">
@@ -516,11 +521,13 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
   mb.addEventListener('click',function(){ var o=nav.classList.toggle('open'); mb.setAttribute('aria-expanded',o); mb.setAttribute('aria-label',o?'Close menu':'Open menu'); });
   document.querySelectorAll('.menu a').forEach(function(a){ a.addEventListener('click',function(){ nav.classList.remove('open'); mb.setAttribute('aria-expanded','false'); }); });
   // Carousel dots
-  var car=document.querySelector('.carousel'), dots=document.querySelectorAll('.dots i');
-  car.addEventListener('scroll',function(){
-    var cards=car.querySelectorAll('.project'), i=Math.round(car.scrollLeft/(cards[0].offsetWidth+14));
-    dots.forEach(function(d,k){ d.classList.toggle('on',k===Math.min(i,dots.length-1)); });
-  },{passive:true});
+  document.querySelectorAll('.carousel, .cases').forEach(function(car){
+    var dots=car.parentNode.querySelectorAll('.dots i');
+    car.addEventListener('scroll',function(){
+      var card=car.querySelector('.project, .case'), i=Math.round(car.scrollLeft/(card.offsetWidth+14));
+      dots.forEach(function(d,k){ d.classList.toggle('on',k===Math.min(i,dots.length-1)); });
+    },{passive:true});
+  });
   // Network animation: still for reduced motion, paused when off screen
   var svg=document.querySelector('.net svg');
   if(svg && svg.pauseAnimations){
