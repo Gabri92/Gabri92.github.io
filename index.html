@@ -102,7 +102,7 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
 /* projects carousel */
 #projects{padding-top:48px;padding-bottom:96px}
 .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.swipe{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.swipe{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
 .carousel{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;overscroll-behavior-x:contain}
 .project{flex:0 0 460px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
 .project .body{padding:28px;display:flex;flex-direction:column;gap:12px}
@@ -201,8 +201,9 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
   .actions{flex-direction:column;align-items:stretch;gap:12px}
   .btn{padding:15px 20px}
   #services{padding-top:48px;padding-bottom:32px;border-top:1px solid var(--line)}
-  .services{grid-template-columns:minmax(0,1fr)}
-  .service{padding:22px 20px;gap:12px}
+  .services{display:flex;gap:14px;background:none;border:none;border-radius:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .service{flex:0 0 min(280px,80%);scroll-snap-align:start;padding:22px 20px;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  .case.feature .diagram{display:none}
   .service h3{font-size:20px}
   #cases{padding-top:32px;padding-bottom:32px}
   .cases{flex-direction:row;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain;align-items:stretch}
@@ -378,13 +379,14 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
 
 <main>
 <section id="services" class="wrap">
-  <div class="sec-head"><div class="kicker">SERVICES</div><h2>What I can take off your plate</h2></div>
-  <div class="services">
+  <div class="sec-head"><div class="kicker">SERVICES</div><div class="proj-head"><h2>What I can take off your plate</h2><span class="swipe swipe-m" aria-hidden="true">swipe →</span></div></div>
+  <div class="services" aria-label="Services">
     <div class="service"><div class="num">01</div><h3>Connect</h3><div class="chips"><span>Azure IoT Hub</span><span>OPC UA</span><span>MQTT</span><span>Modbus</span></div><p>Azure IoT Hub platforms for monitoring and remote control, with OPC UA, MQTT or Modbus. Proof of concept first.</p></div>
     <div class="service"><div class="num">02</div><h3>Validate</h3><div class="chips"><span>Python</span><span>Robot Framework</span></div><p>Automated tests in Python and Robot Framework, or C# with xUnit, reported to your test management tool.</p></div>
     <div class="service"><div class="num">03</div><h3>Build</h3><div class="chips"><span>C#</span><span>.NET</span><span>WPF</span><span>Django</span><span>Industrial robots</span></div><p>Python web apps and monitoring dashboards, plus C# desktop applications, HMIs and software for robots.</p></div>
     <div class="service"><div class="num">04</div><h3>Apply AI</h3><div class="chips"><span>RAG</span><span>MCP</span><span>Agentic AI</span></div><p>AI built into your products and business processes: assistants that answer from your documents, agents that work with your tools, automated workflows.</p></div>
   </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 </section>
 
 <section id="cases" class="wrap">
@@ -521,10 +523,10 @@ h2{font-size:40px;letter-spacing:-.01em;line-height:1.15}
   mb.addEventListener('click',function(){ var o=nav.classList.toggle('open'); mb.setAttribute('aria-expanded',o); mb.setAttribute('aria-label',o?'Close menu':'Open menu'); });
   document.querySelectorAll('.menu a').forEach(function(a){ a.addEventListener('click',function(){ nav.classList.remove('open'); mb.setAttribute('aria-expanded','false'); }); });
   // Carousel dots
-  document.querySelectorAll('.carousel, .cases').forEach(function(car){
+  document.querySelectorAll('.carousel, .cases, .services').forEach(function(car){
     var dots=car.parentNode.querySelectorAll('.dots i');
     car.addEventListener('scroll',function(){
-      var card=car.querySelector('.project, .case'), i=Math.round(car.scrollLeft/(card.offsetWidth+14));
+      var card=car.querySelector('.project, .case, .service'), i=Math.round(car.scrollLeft/(card.offsetWidth+14));
       dots.forEach(function(d,k){ d.classList.toggle('on',k===Math.min(i,dots.length-1)); });
     },{passive:true});
   });
